@@ -77,6 +77,9 @@ body::before{content:"🌙 ✨      ✨\A    ✨        ⭐";white-space:pre;pos
 #lock input,#lock select{font:inherit;padding:11px;margin:4px;border:0;border-radius:14px;max-width:100%}
 #lock button{display:block;margin:18px auto;padding:12px 36px;border:0;border-radius:24px;background:#ff4f9a;color:#fff;font:inherit;cursor:pointer}
 #mute{position:fixed;top:8px;right:8px;z-index:12;border:0;border-radius:20px;padding:8px 12px;background:#fff;font-size:1.2rem}
+#scene{height:540px;max-width:480px}
+#house{bottom:140px;scale:1.6 1.6 1.6}
+@media (max-width:370px){#house{scale:1.4 1.4 1.4}}
 </style>
 </head>
 <body>
@@ -181,7 +184,7 @@ const quiz=[
 ["What’s one thing that can easily make me smile?", ["A thoughtful message", "Good food", "Random funny moments", "All of the above"], 3],
 ["How well do you think you know me?", ["I know everything", "I know quite a lot", "I’m still learning", "I don’t know this guy at all 😂"], -1]
 ];
-const teases=['Ahn ahn, Ojuolape 😒 Try again.','Is it me you’re forgetting like this? 😂','Wow. My own person. Try again 🥲'];
+const teases=['Ahn ahn, Ojuolape 😒','You don’t know me like that? 😂','Wow. My own person 🥲'];
 const card=q('#card');let step=0,tries=0,words='',picked='';
 function show(text,choices=[],onPick){
 card.innerHTML='';const p=document.createElement('p');p.textContent=text;card.append(p);
@@ -192,8 +195,7 @@ function next(note=''){
 if(step<quiz.length){const [t,c,a]=quiz[step];
 show(note+(step+1)+'. '+t,c,i=>{
 if(a<0||i===a){confetti(25);advance()}
-else if(++tries<2)next(teases[step%3]+' ')
-else show('Twice?! 😂 I’ll help you, but you owe me a snap. The answer is: '+c[a],['Oya, next'],advance);
+else show(teases[step%3]+' The answer is: '+c[a]+'. Now you know 😌',['Oya, next'],advance);
 });
 }else if(!words){
 show('Bonus ❤️ Describe me in just three words.');
@@ -215,7 +217,7 @@ function sendButton(){
 const text='My three words for you: '+words+'. Our first date: '+picked+'. My favourite moment of us: ';
 const tip=document.createElement('p');tip.textContent='Copy your answers, then paste them in our Snap chat. If Snapchat doesn’t open properly, just go to our chat yourself 👻';
 const link=document.createElement('a');link.textContent='2. Open Snapchat 👻';
-link.href='https://snapchat.com/onlyifeanyi';link.target='_blank';link.rel='noopener';
+link.href='https://snapchat.com/t/YsofGSaX';link.target='_blank';link.rel='noopener';
 link.style.cssText='display:block;margin:8px 0;padding:11px;border-radius:20px;background:#fffc00;color:#000;text-decoration:none';
 const copy=document.createElement('p');copy.textContent=text;copy.style.cssText='user-select:all;background:#ffe6f1;border-radius:12px;padding:8px';
 const btn=document.createElement('button');btn.textContent='1. Copy my answers 📋';
